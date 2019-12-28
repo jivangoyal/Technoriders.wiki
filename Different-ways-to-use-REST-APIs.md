@@ -2,9 +2,7 @@
 **HttpWebRequest**: 
 - The original way to consume HTTP requests in .Net Framework
 - Does not block user thread and keep it responsive while downloading data
-- Provides additional low-level control
-- Allows compression
--Gives control over every aspect of the request/response object, like timeouts, cookies, headers, protocols. 
+- Allows compression and gives control over every aspect of the request/response object, like timeouts, cookies, headers, protocols. 
 
 [Gist code snippet](https://gist.githubusercontent.com/jivangoyal/057214423dcc9404baea71ed4ed3a33d/raw/8ea22434f63d8d273f96ac5fa99e1ad04624b1f2/HttpWebRequest)
 
