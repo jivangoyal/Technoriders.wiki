@@ -26,7 +26,13 @@ using (var webResponseStream = webRequest.GetResponse().GetResponseStream())
 ```
 
 **WebClient**: 
-- A simple but limited wrapper with higher-level abstraction built on top of HttpWebRequest
+- A simple but limited wrapper with higher-level abstraction built on top of HttpWebRequest, available in older .Net versions
+- Can provide progress reporting
+- Does not reuse resolved DNS
+- For concurrent requests, each request need its own webClient object
+- Mocking/Testing difficult
+- Also supports FTP
+- Both Synchronous & Asynchronous methods available for IO bound requests
 - requires less code, easier to use
 - slightly (on the order of a few milliseconds) slower than using HttpWebRequest directly
 - runs on the user interface thread that cause thread not responsive while downloading data, if synchronous
@@ -43,3 +49,5 @@ using System.Net;
  var stringResponse = webClient.DownloadString("http://example.com");
  //ToDo: Deserialize jsonResponse to class object
 ```
+
+**HttpClient**:
