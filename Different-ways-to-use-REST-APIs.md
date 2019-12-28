@@ -47,6 +47,21 @@ using System.Net;
 
 **HttpClient**:
 
+```
+
+using System.Net.Http;
+using System.Net.Http.Headers;
+
+using (var httpClient = new HttpClient())
+{
+    httpClient.BaseAddress = new Uri("http://example-1.com");
+    httpClient.DefaultRequestHeaders.Add("User-Agent", "Anything");
+    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+    var response = httpClient.GetAsync("/relativeEndPoint").Result;
+    response.EnsureSuccessStatusCode();
+    var deserializedObject = response.Content.ReadAsAsync<ClassName>().Result;
+```
 
 ```
 +--------------------------------------------+--------------------------------------------+
