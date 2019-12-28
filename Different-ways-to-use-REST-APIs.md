@@ -2,10 +2,12 @@
 **HttpWebRequest**: 
 - The original way to consume HTTP requests in .Net Framework
 - Does not block user thread and keep it responsive while downloading data
+- Provides additional low-level control
 - Allows compression
 -Gives control over every aspect of the request/response object, like timeouts, cookies, headers, protocols. 
 
-https://gist.github.com/jivangoyal/057214423dcc9404baea71ed4ed3a33d
+[Gist code snippet](https://gist.githubusercontent.com/jivangoyal/057214423dcc9404baea71ed4ed3a33d/raw/8ea22434f63d8d273f96ac5fa99e1ad04624b1f2/HttpWebRequest)
+
 
 ```
 using System.Net;
@@ -25,3 +27,21 @@ using (var webResponseStream = webRequest.GetResponse().GetResponseStream())
 }
 ```
 
+**WebClient**: 
+- A simple but limited wrapper with higher-level abstraction built on top of HttpWebRequest
+- requires less code, easier to use
+- slightly (on the order of a few milliseconds) slower than using HttpWebRequest directly
+- runs on the user interface thread that cause thread not responsive while downloading data, if synchronous
+- Does not allow compression
+
+[Gist code snippet](https://gist.githubusercontent.com/jivangoyal/057214423dcc9404baea71ed4ed3a33d/raw/e1dca93f7237844cf150a2b2c6e6d5b1561c2daf/WebClient)
+```
+using System.Net;
+
+ var webClient = new WebClient();
+ webClient.Headers.Add("User-Agent", "Nothing");
+ webClient.Encoding = Encoding.UTF8;
+
+ var stringResponse = webClient.DownloadString("http://example.com");
+ //ToDo: Deserialize jsonResponse to class object
+```
