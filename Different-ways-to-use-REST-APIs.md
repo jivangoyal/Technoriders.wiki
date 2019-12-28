@@ -27,11 +27,6 @@ using (var webResponseStream = webRequest.GetResponse().GetResponseStream())
 
 **WebClient**: 
 - A simple but limited wrapper with higher-level abstraction built on top of HttpWebRequest, available in older .Net versions
-- Can provide progress reporting
-- Does not reuse resolved DNS or configured cookies
-- For concurrent requests, each request need its own webClient object
-- Mocking/Testing difficult
-- Also supports FTP
 - Both Synchronous & Asynchronous methods available for IO bound requests
 - requires less code, easier to use
 - slightly (on the order of a few milliseconds) slower than using HttpWebRequest directly
@@ -51,14 +46,7 @@ using System.Net;
 ```
 
 **HttpClient**:
-- Created in .Net 4.5 framework for the growing need of web API REST calls
-- No progress reporting supported
-- Can reuse resolved DNS or cooky configuration and other authentication
-- Single httpClient can make concurrent requests
-- Mocking/Testing easier
-- FTP not supported
-- All IO bound methods are asynchronous
-- supports `await`
+
 
 ```
 +--------------------------------------------+--------------------------------------------+
